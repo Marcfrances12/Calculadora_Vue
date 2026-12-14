@@ -17,5 +17,6 @@ export function aPantalla(expresion) {
 }
 
 export function formatearNumero(n) {
-  return String(n)
+  if (Math.abs(n) < 1e-12) return '0'
+  return String(Number(n.toPrecision(12)))
 }
