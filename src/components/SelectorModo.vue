@@ -9,6 +9,7 @@ const modos = [
   { id: 'basico', nombre: 'Básico' },
   { id: 'cientifico', nombre: 'Científico' },
   { id: 'programador', nombre: 'Programador' },
+  { id: 'avanzado', nombre: 'Avanzado' },
 ]
 </script>
 

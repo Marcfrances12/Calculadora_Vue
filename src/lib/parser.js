@@ -1,3 +1,5 @@
+import { mcd, mcm } from './enteros.js'
+
 function esDigito(c) {
   return c >= '0' && c <= '9'
 }
@@ -114,23 +116,6 @@ function comprobarNyR(n, r) {
   if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) {
     throw new Error('n y r tienen que ser enteros con 0 ≤ r ≤ n')
   }
-}
-
-function mcd(a, b) {
-  if (!Number.isInteger(a) || !Number.isInteger(b)) throw new Error('MCD y mcm solo con enteros')
-  a = Math.abs(a)
-  b = Math.abs(b)
-  while (b !== 0) {
-    const resto = a % b
-    a = b
-    b = resto
-  }
-  return a
-}
-
-function mcm(a, b) {
-  if (a === 0 || b === 0) return 0
-  return Math.abs(a * b) / mcd(a, b)
 }
 
 function llamarFuncion(nombre, args, angulo) {
