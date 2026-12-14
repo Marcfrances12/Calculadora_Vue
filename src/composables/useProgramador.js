@@ -3,6 +3,7 @@ import {
   BASES,
   TAMANOS,
   ajustar,
+  conSigno,
   mostrar,
   digitoValido,
   anadirDigito,
@@ -11,6 +12,7 @@ import {
   operarUno,
   invertirBit,
 } from '../lib/programador.js'
+import { useHistorial } from './useHistorial.js'
 
 const valor = ref(0n)
 const acumulado = ref(0n)
@@ -24,6 +26,8 @@ const OPERACIONES_DOS = ['+', '-', '*', '/', 'mod', 'AND', 'OR', 'XOR', 'NAND', 
 const OPERACIONES_UNA = ['NOT', 'NEG', 'ROL', 'ROR']
 
 export function useProgramador() {
+  const historial = useHistorial()
+
   const filas = computed(() => {
     const lista = []
     for (const b of BASES) {
@@ -89,12 +93,17 @@ export function useProgramador() {
   function igual() {
     if (!pendiente.value) return
     error.value = ''
+    const texto =
+      mostrar(acumulado.value, base.value, bits.value) +
+      ' ' + pendiente.value + ' ' +
+      mostrar(valor.value, base.value, bits.value)
     try {
       valor.value = operar(acumulado.value, valor.value, pendiente.value, bits.value)
     } catch (e) {
       error.value = e.message
       return
     }
+    historial.agregar(texto + ' (' + nombreBase.value + ')', textoValor.value, valorDecimal())
     pendiente.value = ''
     nuevoNumero.value = true
   }
@@ -127,6 +136,15 @@ export function useProgramador() {
     valor.value = invertirBit(valor.value, posicion)
   }
 
+  function valorDecimal() {
+    return Number(conSigno(valor.value, bits.value))
+  }
+
+  function ponerValor(n) {
+    valor.value = ajustar(BigInt(Math.trunc(n)), bits.value)
+    nuevoNumero.value = true
+  }
+
   function tecla(t) {
     if (t === '=') igual()
     else if (t === 'CLR') borrar()
@@ -151,5 +169,7 @@ export function useProgramador() {
     elegirBase,
     elegirTamano,
     cambiarBit,
+    valorDecimal,
+    ponerValor,
   }
 }

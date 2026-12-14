@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { evaluar } from '../lib/parser.js'
-import { formatearNumero } from '../lib/formato.js'
+import { formatearNumero, aPantalla } from '../lib/formato.js'
+import { useHistorial } from './useHistorial.js'
 
 function empiezaConOperador(texto) {
   return '+-*/^!%'.includes(texto[0]) || texto === ' mod '
@@ -23,6 +24,7 @@ function cerrarParentesis(texto) {
 }
 
 export function useCalculadora() {
+  const historial = useHistorial()
   const expresion = ref('')
   const ans = ref(0)
   const resultado = ref('')
@@ -106,9 +108,26 @@ export function useCalculadora() {
       expresion.value = completa
       recienCalculado.value = true
       error.value = ''
+      historial.agregar(aPantalla(completa), resultado.value, valor)
     } catch (e) {
       error.value = e.message
     }
+  }
+
+  function valorActual() {
+    if (recienCalculado.value) return ans.value
+    if (!expresion.value) return 0
+    try {
+      return evaluar(cerrarParentesis(expresion.value), opciones())
+    } catch {
+      return 0
+    }
+  }
+
+  function insertarNumero(n) {
+    const texto = formatearNumero(n)
+    if (n < 0) pulsar(`(${texto})`)
+    else pulsar(texto)
   }
 
   function cambiarAngulo() {
@@ -140,6 +159,8 @@ export function useCalculadora() {
     cambiarSigno,
     calcular,
     cambiarAngulo,
+    valorActual,
+    insertarNumero,
     tecla,
   }
 }

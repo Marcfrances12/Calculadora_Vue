@@ -10,6 +10,9 @@ const claseTarjeta =
 const claseCampo =
   'w-full min-w-0 rounded-xl border border-neon-cyan/50 bg-black/60 px-2 py-1 font-mono text-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan'
 
+const claseBoton =
+  'rounded-full border border-neon-violet px-3 py-0.5 text-xs text-neon-violet transition hover:bg-neon-violet/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet'
+
 const lista = ref('4, 8, 15, 16, 23, 42, 8')
 
 const a = ref(1)
@@ -48,13 +51,27 @@ const resSistema = computed(() =>
   intentar(() => sistema2x2(a1.value, b1.value, c1.value, a2.value, b2.value, c2.value)),
 )
 const resEnteros = computed(() => intentar(() => analizarEnteros(enteroA.value, enteroB.value)))
+const emit = defineEmits(['guardar'])
+
+function guardar(titulo, resultado) {
+  if (resultado.aviso) return
+  const partes = []
+  for (const f of resultado.filas.slice(0, 3)) partes.push(f.nombre + ' ' + f.valor)
+  emit('guardar', titulo, partes.join(' · '))
+}
+
 const resConversor = computed(() => intentar(() => convertir(cantidad.value, categoria.value, desde.value)))
 </script>
 
 <template>
   <div class="grid gap-4">
     <section :class="claseTarjeta">
-      <h2 class="font-bold text-neon-green">Estadística</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-bold text-neon-green">Estadística</h2>
+        <button type="button" :class="claseBoton" @click="guardar('Estadística: ' + lista, resEstadistica)">
+          Guardar
+        </button>
+      </div>
       <label class="text-sm text-white/70">
         Números separados por comas
         <input v-model="lista" type="text" :class="claseCampo" />
@@ -69,7 +86,12 @@ const resConversor = computed(() => intentar(() => convertir(cantidad.value, cat
     </section>
 
     <section :class="claseTarjeta">
-      <h2 class="font-bold text-neon-green">Ecuación de 2º grado: ax² + bx + c = 0</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-bold text-neon-green">Ecuación de 2º grado: ax² + bx + c = 0</h2>
+        <button type="button" :class="claseBoton" @click="guardar(`${a}x² + ${b}x + ${c} = 0`, resEcuacion)">
+          Guardar
+        </button>
+      </div>
       <div class="grid grid-cols-3 gap-2 text-sm text-white/70">
         <label>a <input v-model.number="a" type="number" :class="claseCampo" /></label>
         <label>b <input v-model.number="b" type="number" :class="claseCampo" /></label>
@@ -85,7 +107,12 @@ const resConversor = computed(() => intentar(() => convertir(cantidad.value, cat
     </section>
 
     <section :class="claseTarjeta">
-      <h2 class="font-bold text-neon-green">Sistema 2×2 (regla de Cramer)</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-bold text-neon-green">Sistema 2×2 (regla de Cramer)</h2>
+        <button type="button" :class="claseBoton" @click="guardar(`${a1}x + ${b1}y = ${c1}; ${a2}x + ${b2}y = ${c2}`, resSistema)">
+          Guardar
+        </button>
+      </div>
       <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1 text-sm text-white/70">
         <input v-model.number="a1" type="number" :class="claseCampo" aria-label="a1" />
         <span>x +</span>
@@ -108,7 +135,12 @@ const resConversor = computed(() => intentar(() => convertir(cantidad.value, cat
     </section>
 
     <section :class="claseTarjeta">
-      <h2 class="font-bold text-neon-green">Números enteros</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-bold text-neon-green">Números enteros</h2>
+        <button type="button" :class="claseBoton" @click="guardar(`Enteros ${enteroA} y ${enteroB}`, resEnteros)">
+          Guardar
+        </button>
+      </div>
       <div class="grid grid-cols-2 gap-2 text-sm text-white/70">
         <label>a <input v-model.number="enteroA" type="number" step="1" :class="claseCampo" /></label>
         <label>b <input v-model.number="enteroB" type="number" step="1" :class="claseCampo" /></label>
@@ -123,7 +155,12 @@ const resConversor = computed(() => intentar(() => convertir(cantidad.value, cat
     </section>
 
     <section :class="claseTarjeta">
-      <h2 class="font-bold text-neon-green">Conversor de unidades</h2>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-bold text-neon-green">Conversor de unidades</h2>
+        <button type="button" :class="claseBoton" @click="guardar(`${cantidad} ${desde}`, resConversor)">
+          Guardar
+        </button>
+      </div>
       <div class="grid grid-cols-3 gap-2 text-sm text-white/70">
         <label>Valor <input v-model.number="cantidad" type="number" :class="claseCampo" /></label>
         <label>
