@@ -7,7 +7,6 @@ import { aPantalla } from './lib/formato.js'
 
 const calc = useCalculadora()
 
-// Arriba: lo que se escribe (o «2+3×4 =» tras calcular). Abajo: resultado o vista previa.
 const textoExpresion = computed(() =>
   calc.recienCalculado.value
     ? `${aPantalla(calc.ultimaExpresion.value)} =`

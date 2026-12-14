@@ -13,7 +13,6 @@ const props = defineProps({
 
 const emit = defineEmits(['pulsar'])
 
-// Clases completas (sin concatenar) para que Tailwind las detecte
 const estilosPorTipo = {
   numero:
     'text-neon-cyan border-neon-cyan shadow-[0_0_12px_#00f0ff66] hover:bg-neon-cyan/15 focus-visible:ring-neon-cyan',

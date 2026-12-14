@@ -1,6 +1,3 @@
-// Funciones puras de presentación (sin Vue)
-
-// Lo que se guarda en la expresión → lo que se ve en pantalla
 const SIMBOLOS_PANTALLA = {
   '*': '×',
   '/': '÷',

@@ -2,8 +2,7 @@ import { ref, computed } from 'vue'
 import { evaluar } from '../lib/parser.js'
 import { formatearNumero } from '../lib/formato.js'
 
-// Teclas que continúan la operación con el resultado anterior
-const empiezaConOperador = (texto) => /^([+\-*/^!%]|mod)/.test(texto)
+const empiezaConOperador = (texto) => /^[+\-*/^!%]/.test(texto)
 
 export function useCalculadora() {
   const expresion = ref('')
@@ -13,19 +12,15 @@ export function useCalculadora() {
   const recienCalculado = ref(false)
   const ultimaExpresion = ref('')
 
-  const opciones = () => ({ ans: ans.value })
-
-  // Vista previa: se recalcula sola cada vez que cambia la expresión
   const vistaPrevia = computed(() => {
     if (!expresion.value) return ''
     try {
-      return formatearNumero(evaluar(expresion.value, opciones()))
+      return formatearNumero(evaluar(expresion.value))
     } catch {
       return ''
     }
   })
 
-  // Ans como texto, con paréntesis si es negativo
   const ansComoTexto = () => {
     const t = formatearNumero(ans.value)
     return ans.value < 0 ? `(${t})` : t
@@ -50,8 +45,8 @@ export function useCalculadora() {
   function retroceso() {
     error.value = ''
     if (recienCalculado.value) return borrar()
-    // Borra un nombre completo (sin(, mod, Ans) o un solo carácter
-    expresion.value = expresion.value.replace(/(?:[a-zA-Z]+\(?|.)$/u, '')
+
+    expresion.value = expresion.value.slice(0, -1)
   }
 
   function cambiarSigno() {
@@ -71,7 +66,7 @@ export function useCalculadora() {
   function calcular() {
     if (!expresion.value || recienCalculado.value) return
     try {
-      const valor = evaluar(expresion.value, opciones())
+      const valor = evaluar(expresion.value)
       ans.value = valor
       resultado.value = formatearNumero(valor)
       ultimaExpresion.value = expresion.value
@@ -82,7 +77,6 @@ export function useCalculadora() {
     }
   }
 
-  // Teclas especiales → acción; el resto se escribe en la expresión
   const acciones = {
     C: borrar,
     DEL: retroceso,
