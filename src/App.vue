@@ -4,25 +4,36 @@ import SelectorModo from './components/SelectorModo.vue'
 import PantallaCalc from './components/PantallaCalc.vue'
 import TecladoBasico from './components/TecladoBasico.vue'
 import TecladoCientifico from './components/TecladoCientifico.vue'
+import PanelProgramador from './components/PanelProgramador.vue'
 import { useCalculadora } from './composables/useCalculadora.js'
+import { useProgramador } from './composables/useProgramador.js'
 import { aPantalla } from './lib/formato.js'
 
 const calc = useCalculadora()
+const prog = useProgramador()
 const modo = ref('basico')
 
 const textoExpresion = computed(() => {
+  if (modo.value === 'programador') return prog.textoOperacion.value
   if (calc.recienCalculado.value) return aPantalla(calc.ultimaExpresion.value) + ' ='
   return aPantalla(calc.expresion.value)
 })
 
 const textoResultado = computed(() => {
+  if (modo.value === 'programador') return prog.textoValor.value
   if (calc.recienCalculado.value) return calc.resultado.value
   return calc.vistaPrevia.value
 })
 
 const indicador = computed(() => {
   if (modo.value === 'cientifico') return calc.angulo.value
+  if (modo.value === 'programador') return prog.nombreBase.value + ' · ' + prog.nombreTamano.value
   return ''
+})
+
+const textoError = computed(() => {
+  if (modo.value === 'programador') return prog.error.value
+  return calc.error.value
 })
 </script>
 
@@ -38,7 +49,7 @@ const indicador = computed(() => {
       <PantallaCalc
         :expresion="textoExpresion"
         :resultado="textoResultado"
-        :error="calc.error.value"
+        :error="textoError"
         :indicador="indicador"
       />
       <TecladoCientifico
@@ -46,7 +57,18 @@ const indicador = computed(() => {
         :angulo="calc.angulo.value"
         @tecla="calc.tecla"
       />
-      <TecladoBasico @tecla="calc.tecla" />
+      <PanelProgramador
+        v-if="modo === 'programador'"
+        :filas="prog.filas.value"
+        :base="prog.base.value"
+        :bits="prog.bits.value"
+        :grupos-bits="prog.gruposBits.value"
+        @tecla="prog.tecla"
+        @elegir-base="prog.elegirBase"
+        @elegir-tamano="prog.elegirTamano"
+        @cambiar-bit="prog.cambiarBit"
+      />
+      <TecladoBasico v-if="modo === 'basico' || modo === 'cientifico'" @tecla="calc.tecla" />
     </div>
   </main>
 </template>

@@ -8,6 +8,7 @@ const emit = defineEmits(['cambiar'])
 const modos = [
   { id: 'basico', nombre: 'Básico' },
   { id: 'cientifico', nombre: 'Científico' },
+  { id: 'programador', nombre: 'Programador' },
 ]
 </script>
 
