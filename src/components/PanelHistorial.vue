@@ -14,7 +14,7 @@ const emit = defineEmits(['elegir', 'borrar'])
       <h2 class="font-bold text-neon-violet">Historial</h2>
       <button
         type="button"
-        class="rounded-full border border-neon-orange px-3 py-0.5 text-sm text-neon-orange transition hover:bg-neon-orange/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-orange disabled:opacity-30"
+        class="rounded-full border border-neon-orange px-4 py-2 text-sm text-neon-orange transition hover:bg-neon-orange/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-orange disabled:opacity-30"
         :disabled="operaciones.length === 0"
         @click="emit('borrar')"
       >

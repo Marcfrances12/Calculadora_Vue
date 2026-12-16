@@ -19,7 +19,7 @@ const modos = [
       v-for="m in modos"
       :key="m.id"
       type="button"
-      class="rounded-full border-2 px-4 py-1 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-neon-pink"
+      class="rounded-full border-2 px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-neon-pink"
       :class="
         m.id === modo
           ? 'border-neon-pink bg-neon-pink/20 text-neon-pink shadow-[0_0_12px_#ff2bd6aa]'

@@ -29,7 +29,8 @@ const estilosPorTipo = {
 }
 
 const clases = computed(() => [
-  'min-h-12 rounded-full border-2 px-3 py-2 text-lg font-semibold transition',
+  'min-h-12 rounded-full border-2 py-2 font-semibold transition sm:px-1',
+  props.etiqueta.length > 2 ? 'text-sm sm:text-lg' : 'text-lg',
   'active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 focus-visible:ring-offset-neon-bg',
   'disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100',
   estilosPorTipo[props.tipo],

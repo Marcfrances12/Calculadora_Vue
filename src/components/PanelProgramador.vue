@@ -67,7 +67,7 @@ function estaDesactivado(tecla, base) {
         v-for="f in filas"
         :key="f.nombre"
         type="button"
-        class="flex gap-3 rounded-xl border px-3 py-1 text-left font-mono text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
+        class="flex gap-3 rounded-xl border px-3 py-2 text-left font-mono text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan"
         :class="
           f.base === base
             ? 'border-neon-cyan bg-neon-cyan/15 text-neon-cyan'
@@ -85,7 +85,7 @@ function estaDesactivado(tecla, base) {
         v-for="t in TAMANOS"
         :key="t.nombre"
         type="button"
-        class="rounded-full border-2 py-1 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow"
+        class="rounded-full border-2 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow"
         :class="
           t.bits === bits
             ? 'border-neon-yellow bg-neon-yellow/20 text-neon-yellow'
@@ -114,7 +114,7 @@ function estaDesactivado(tecla, base) {
         <div v-for="b in grupo" :key="b.posicion" class="flex flex-col items-center">
           <button
             type="button"
-            class="h-7 w-5 rounded font-mono text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-green"
+            class="h-10 w-8 sm:h-8 sm:w-6 rounded font-mono text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-green"
             :class="b.bit ? 'bg-neon-green/20 text-neon-green' : 'text-white/50 hover:bg-white/10'"
             @click="emit('cambiarBit', b.posicion)"
           >

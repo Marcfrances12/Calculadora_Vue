@@ -11,7 +11,7 @@ const claseCampo =
   'w-full min-w-0 rounded-xl border border-neon-cyan/50 bg-black/60 px-2 py-1 font-mono text-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan'
 
 const claseBoton =
-  'rounded-full border border-neon-violet px-3 py-0.5 text-xs text-neon-violet transition hover:bg-neon-violet/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet'
+  'rounded-full border border-neon-violet px-4 py-2 text-xs text-neon-violet transition hover:bg-neon-violet/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet'
 
 const lista = ref('4, 8, 15, 16, 23, 42, 8')
 

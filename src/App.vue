@@ -117,48 +117,54 @@ onUnmounted(() => {
 
 <template>
   <main class="min-h-screen bg-neon-bg px-4 py-8 text-white">
-    <div class="mx-auto flex max-w-md flex-col gap-5">
+    <div class="mx-auto flex max-w-md flex-col gap-5 lg:max-w-4xl">
       <h1
         class="text-center text-3xl font-extrabold tracking-wide text-neon-pink [text-shadow:0_0_12px_#ff2bd6]"
       >
         Calculadora Neón
       </h1>
       <SelectorModo :modo="modo" @cambiar="modo = $event" />
-      <PantallaCalc
-        v-if="modo !== 'avanzado'"
-        :expresion="textoExpresion"
-        :resultado="textoResultado"
-        :error="textoError"
-        :indicador="indicador"
-      />
-      <PanelMemoria
-        v-if="modo !== 'avanzado'"
-        :memoria="formatearNumero(memoria.memoria.value)"
-        @tecla="teclaMemoria"
-      />
-      <TecladoCientifico
-        v-if="modo === 'cientifico'"
-        :angulo="calc.angulo.value"
-        @tecla="calc.tecla"
-      />
-      <PanelProgramador
-        v-if="modo === 'programador'"
-        :filas="prog.filas.value"
-        :base="prog.base.value"
-        :bits="prog.bits.value"
-        :grupos-bits="prog.gruposBits.value"
-        @tecla="prog.tecla"
-        @elegir-base="prog.elegirBase"
-        @elegir-tamano="prog.elegirTamano"
-        @cambiar-bit="prog.cambiarBit"
-      />
-      <PanelAvanzado v-if="modo === 'avanzado'" @guardar="guardarAvanzado" />
-      <TecladoBasico v-if="modo === 'basico' || modo === 'cientifico'" @tecla="calc.tecla" />
-      <PanelHistorial
-        :operaciones="historial.operaciones.value"
-        @elegir="elegirDelHistorial"
-        @borrar="historial.borrarTodo"
-      />
+      <div class="grid gap-5 lg:grid-cols-[3fr_2fr] lg:items-start">
+        <div class="flex min-w-0 flex-col gap-5">
+          <PantallaCalc
+            v-if="modo !== 'avanzado'"
+            :expresion="textoExpresion"
+            :resultado="textoResultado"
+            :error="textoError"
+            :indicador="indicador"
+          />
+          <TecladoCientifico
+            v-if="modo === 'cientifico'"
+            :angulo="calc.angulo.value"
+            @tecla="calc.tecla"
+          />
+          <PanelProgramador
+            v-if="modo === 'programador'"
+            :filas="prog.filas.value"
+            :base="prog.base.value"
+            :bits="prog.bits.value"
+            :grupos-bits="prog.gruposBits.value"
+            @tecla="prog.tecla"
+            @elegir-base="prog.elegirBase"
+            @elegir-tamano="prog.elegirTamano"
+            @cambiar-bit="prog.cambiarBit"
+          />
+          <PanelAvanzado v-if="modo === 'avanzado'" @guardar="guardarAvanzado" />
+          <TecladoBasico v-if="modo === 'basico' || modo === 'cientifico'" @tecla="calc.tecla" />
+        </div>
+        <aside class="flex min-w-0 flex-col gap-5">
+          <PanelMemoria
+            v-if="modo !== 'avanzado'"
+            :memoria="formatearNumero(memoria.memoria.value)"
+            @tecla="teclaMemoria"
+          />
+          <PanelHistorial
+            :operaciones="historial.operaciones.value"
+            @elegir="elegirDelHistorial"
+            @borrar="historial.borrarTodo"
+          />
+        </aside>
+      </div>
     </div>
   </main>
 </template>
